@@ -1,0 +1,49 @@
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environment & packages
+venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Node / Frontend dependencies (if any)
+node_modules/
+
+# ML Model binaries & training cache
+backend/ml/model.pkl
+backend/ml/model_metadata.json
+
+# Logs & temporary run files
+*.log
+server.log
+server_err.log
+auto_login.log
+auto_student.log
+nul
+
+# Local test / debug output & token dumps
+admin.json
+reg.json
+loginResponse.json
+
+# IDE and OS files
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.DS_Store
+Thumbs.db
+ehthumbs.db
+desktop.ini

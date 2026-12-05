@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Predictions - StudentBudget Investor</title>
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/predictions.css" />
+<link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand"><span class="logo-dot"></span> StudentBudget Investor</div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html">📊 Dashboard</a>
+      <a href="budget.html">💰 Budget</a>
+      <a href="income.html">➕ Income</a>
+      <a href="expenses.html">🧾 Expenses</a>
+      <a href="stocks.html">📈 Stocks</a>
+      <a href="predictions.html">🔮 Predictions</a>
+      <a href="portfolio.html">💼 Portfolio</a>
+      <a href="watchlist.html">⭐ Watchlist</a>
+      <a href="assistant.html">💬 Assistant</a>
+      <a href="profile.html">👤 Profile</a>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="btn btn-secondary btn-block" onclick="handleLogout()">Logout</button>
+    </div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="main-area">
+    <header class="topbar">
+      <button class="hamburger" id="hamburgerBtn">☰</button>
+      <div class="topbar-title">Predictions</div>
+      <div class="topbar-user">👋 <span id="topbarUser"></span></div>
+    </header>
+
+    <main class="content">
+      <div class="card" style="margin-bottom:20px;">
+        <h3 class="section-title">Generate a Prediction</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="symbolSelect">Stock</label>
+            <select id="symbolSelect" class="form-control">
+              <option value="RELIANCE">RELIANCE</option>
+              <option value="TCS">TCS</option>
+              <option value="INFY">INFY</option>
+              <option value="HDFCBANK">HDFCBANK</option>
+              <option value="ICICIBANK">ICICIBANK</option>
+              <option value="SBIN">SBIN</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="horizonSelect">Horizon (days)</label>
+            <select id="horizonSelect" class="form-control">
+              <option value="7">7 days</option>
+              <option value="14">14 days</option>
+              <option value="30">30 days</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-primary" id="generateBtn">Generate Prediction</button>
+      </div>
+
+      <div class="card" id="resultCard"></div>
+
+      <div class="card" style="margin-top:20px;">
+        <h3 class="section-title">Prediction History</h3>
+        <div id="historyList"><div class="loading-state"><div class="spinner"></div></div></div>
+      </div>
+
+      <div class="disclaimer-box">
+        Stock predictions are estimates based on historical/model data. Predictions may be inaccurate.
+        Risk scores do not guarantee future outcomes. This application does not execute real trades.
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/components.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/predictions.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>StudentBudget Investor</title>
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/responsive.css" />
+<style>
+  .landing { min-height: 100vh; display: flex; flex-direction: column; }
+  .landing-hero {
+    flex: 1; display: flex; align-items: center; justify-content: center; text-align: center;
+    padding: 60px 20px; background: linear-gradient(135deg, var(--primary-light), var(--background));
+  }
+  .landing-hero h1 { font-size: 40px; max-width: 720px; }
+  .landing-hero p { max-width: 600px; margin: 0 auto 28px; color: var(--muted); font-size: 16px; }
+  .landing-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .feature-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding: 50px 24px; max-width: 1100px; margin: 0 auto;
+  }
+  .feature-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+  .feature-card .icon { font-size: 26px; margin-bottom: 8px; }
+  footer { text-align: center; padding: 20px; color: var(--muted); font-size: 12px; }
+  @media (max-width: 992px) { .feature-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 576px) { .feature-grid { grid-template-columns: 1fr; } .landing-hero h1 { font-size: 28px; } }
+</style>
+</head>
+<body>
+  <div class="landing">
+    <div class="landing-hero">
+      <div>
+        <div class="auth-badge">🎓 Educational &amp; Virtual Investing Platform</div>
+        <h1>Master your student budget. Learn to invest, risk-free.</h1>
+        <p>
+          Track your income and expenses, understand your savings, explore real-time market data,
+          and practice investing with a virtual portfolio — all backed by ML-powered predictions and
+          a transparent risk engine. No real money. No real trades. Just real learning.
+        </p>
+        <div class="landing-actions">
+          <a class="btn btn-primary" href="register.html">Get Started Free</a>
+          <a class="btn btn-secondary" href="login.html">Login</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-grid">
+      <div class="feature-card"><div class="icon">💰</div><h3>Budget &amp; Expenses</h3><p>Track income, spending, and savings by category.</p></div>
+      <div class="feature-card"><div class="icon">📈</div><h3>Real-Time Market Data</h3><p>Live/demo quotes, charts, and clearly labelled data sources.</p></div>
+      <div class="feature-card"><div class="icon">🤖</div><h3>ML Predictions</h3><p>RandomForest-powered price estimates with confidence scores.</p></div>
+      <div class="feature-card"><div class="icon">🛡️</div><h3>Risk Engine</h3><p>Transparent risk scoring and potential loss warnings.</p></div>
+      <div class="feature-card"><div class="icon">💼</div><h3>Virtual Portfolio</h3><p>Practice investing and track real-time P/L, risk-free.</p></div>
+      <div class="feature-card"><div class="icon">⭐</div><h3>Watchlist</h3><p>Follow the stocks you care about at a glance.</p></div>
+      <div class="feature-card"><div class="icon">💬</div><h3>Financial Assistant</h3><p>Rule-based educational guidance about your money.</p></div>
+      <div class="feature-card"><div class="icon">🎓</div><h3>Built for Students</h3><p>Affordability &amp; budget warnings before you "invest".</p></div>
+    </div>
+
+    <footer>
+      Educational Use Only. This application does not execute real trades and does not provide personalized financial advice.
+      <br />&copy; 2026 StudentBudget Investor. <a href="admin-login.html">Admin Login</a>
+    </footer>
+  </div>
+</body>
+</html>

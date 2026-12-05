@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Budget - StudentBudget Investor</title>
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/budget.css" />
+<link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand"><span class="logo-dot"></span> StudentBudget Investor</div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html">📊 Dashboard</a>
+      <a href="budget.html">💰 Budget</a>
+      <a href="income.html">➕ Income</a>
+      <a href="expenses.html">🧾 Expenses</a>
+      <a href="stocks.html">📈 Stocks</a>
+      <a href="predictions.html">🔮 Predictions</a>
+      <a href="portfolio.html">💼 Portfolio</a>
+      <a href="watchlist.html">⭐ Watchlist</a>
+      <a href="assistant.html">💬 Assistant</a>
+      <a href="profile.html">👤 Profile</a>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="btn btn-secondary btn-block" onclick="handleLogout()">Logout</button>
+    </div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="main-area">
+    <header class="topbar">
+      <button class="hamburger" id="hamburgerBtn">☰</button>
+      <div class="topbar-title">Budget</div>
+      <div class="topbar-user">👋 <span id="topbarUser"></span></div>
+    </header>
+
+    <main class="content">
+      <div class="card-grid" style="grid-template-columns: 1fr 1fr;">
+        <div class="card">
+          <h3 class="section-title">Set Monthly Income &amp; Budget</h3>
+          <form id="budgetForm">
+            <div class="form-group">
+              <label for="monthlyIncome">Monthly Income (₹)</label>
+              <input type="number" min="0" step="0.01" id="monthlyIncome" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label for="monthlyBudget">Monthly Budget (₹)</label>
+              <input type="number" min="0" step="0.01" id="monthlyBudget" class="form-control" required />
+            </div>
+            <button type="submit" class="btn btn-primary" id="saveBudgetBtn">Save Budget</button>
+          </form>
+        </div>
+
+        <div class="card" id="budgetSummaryCard">
+          <div class="loading-state"><div class="spinner"></div></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:20px;">
+        <h3 class="section-title">Spending by Category</h3>
+        <div id="categoryBreakdown"><div class="loading-state"><div class="spinner"></div></div></div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/components.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/budget.js"></script>
+</body>
+</html>

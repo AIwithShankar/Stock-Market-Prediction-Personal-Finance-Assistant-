@@ -1,0 +1,22 @@
+.admin-shell .sidebar { background: #12172b; border-right: 1px solid #1f2540; }
+.admin-shell .sidebar-brand { color: #fff; border-bottom-color: #1f2540; }
+.admin-shell .sidebar-nav a { color: #aab0c6; }
+.admin-shell .sidebar-nav a:hover { background: #1a2140; color: #fff; }
+.admin-shell .sidebar-nav a.active { background: #1a2140; color: #fff; border-left-color: var(--primary); }
+.admin-shell .sidebar-footer { border-top-color: #1f2540; color: #aab0c6; }
+
+.admin-filter-bar {
+  display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px;
+}
+.admin-filter-bar .form-control { min-width: 180px; width: auto; }
+
+.status-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 6px; }
+.status-dot.active { background: var(--success); }
+.status-dot.inactive { background: var(--muted); }
+
+.settings-section {
+  margin-bottom: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+.settings-section:last-child { border-bottom: none; }

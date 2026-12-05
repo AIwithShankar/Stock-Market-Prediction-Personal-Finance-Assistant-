@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Register - StudentBudget Investor</title>
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/auth.css" />
+<link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-brand">StudentBudget Investor</div>
+    <p class="auth-subtitle">Create your free student account.</p>
+
+    <div id="formError"></div>
+
+    <form id="registerForm">
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" class="form-control" required placeholder="Your name" />
+      </div>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" class="form-control" required placeholder="you@example.com" />
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" class="form-control" required minlength="6" placeholder="At least 6 characters" />
+        <div class="form-hint">All new accounts are created with the "student" role.</div>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block" id="registerBtn">Create Account</button>
+    </form>
+
+    <p class="auth-footer">Already have an account? <a href="login.html">Login</a></p>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/components.js"></script>
+<script src="js/auth.js"></script>
+<script>
+  if (getToken()) window.location.href = "dashboard.html";
+
+  document.getElementById("registerForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById("registerBtn");
+    const errorBox = document.getElementById("formError");
+    errorBox.innerHTML = "";
+    btn.disabled = true;
+    btn.textContent = "Creating account...";
+    try {
+      await handleRegister(
+        document.getElementById("name").value.trim(),
+        document.getElementById("email").value.trim(),
+        document.getElementById("password").value
+      );
+      window.location.href = "dashboard.html";
+    } catch (err) {
+      errorBox.innerHTML = `<div class="alert alert-danger">${err.message}</div>`;
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Create Account";
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Stock Detail - StudentBudget Investor</title>
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/stocks.css" />
+<link rel="stylesheet" href="css/predictions.css" />
+<link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand"><span class="logo-dot"></span> StudentBudget Investor</div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html">📊 Dashboard</a>
+      <a href="budget.html">💰 Budget</a>
+      <a href="income.html">➕ Income</a>
+      <a href="expenses.html">🧾 Expenses</a>
+      <a href="stocks.html">📈 Stocks</a>
+      <a href="predictions.html">🔮 Predictions</a>
+      <a href="portfolio.html">💼 Portfolio</a>
+      <a href="watchlist.html">⭐ Watchlist</a>
+      <a href="assistant.html">💬 Assistant</a>
+      <a href="profile.html">👤 Profile</a>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="btn btn-secondary btn-block" onclick="handleLogout()">Logout</button>
+    </div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="main-area">
+    <header class="topbar">
+      <button class="hamburger" id="hamburgerBtn">☰</button>
+      <div class="topbar-title"><a href="stocks.html">← Back to Stocks</a></div>
+      <div class="topbar-user">👋 <span id="topbarUser"></span></div>
+    </header>
+
+    <main class="content">
+      <div class="card" id="headerCard"><div class="loading-state"><div class="spinner"></div></div></div>
+
+      <div class="card" style="margin-top:16px;">
+        <div class="page-header">
+          <h3 class="section-title">Price Chart</h3>
+          <div class="chip-group" id="rangeChips">
+            <button class="chip" data-range="1D">1D</button>
+            <button class="chip" data-range="5D">5D</button>
+            <button class="chip active" data-range="1M">1M</button>
+            <button class="chip" data-range="6M">6M</button>
+            <button class="chip" data-range="1Y">1Y</button>
+            <button class="chip" data-range="5Y">5Y</button>
+          </div>
+        </div>
+        <div class="chart-wrapper"><canvas id="priceChart"></canvas></div>
+      </div>
+
+      <div class="card-grid" style="grid-template-columns: 1fr 1fr; margin-top:16px;">
+        <div class="card">
+          <h3 class="section-title">Today's Statistics</h3>
+          <div id="statsGrid" class="stat-grid"></div>
+        </div>
+        <div class="card">
+          <h3 class="section-title">Company Information</h3>
+          <div id="companyInfo" class="stat-grid"></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <div class="page-header">
+          <h3 class="section-title">ML Prediction</h3>
+        </div>
+        <div id="predictionSection">
+          <button class="btn btn-primary" id="generatePredictionBtn">Generate Prediction</button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px;" id="newsCard">
+        <h3 class="section-title">Latest News</h3>
+        <div id="newsSection"></div>
+      </div>
+
+      <div class="card-grid" style="grid-template-columns: 1fr 1fr; margin-top:16px;">
+        <button class="btn btn-secondary btn-block" id="watchlistBtn">☆ Add to Watchlist</button>
+        <button class="btn btn-primary btn-block" id="portfolioBtn">+ Add to Virtual Portfolio</button>
+      </div>
+
+      <div class="disclaimer-box">
+        Educational Use Only. Market data may be delayed, simulated (demo), or unavailable.
+        Model predictions may be inaccurate. This application does not execute real trades.
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="portfolioModal">
+  <div class="modal-box">
+    <h3>Add to Virtual Portfolio</h3>
+    <div class="form-group">
+      <label>Quantity</label>
+      <input type="number" min="0.01" step="0.01" id="pfQuantity" class="form-control" />
+    </div>
+    <div class="form-group">
+      <label>Buy Price (₹)</label>
+      <input type="number" min="0.01" step="0.01" id="pfBuyPrice" class="form-control" />
+    </div>
+    <div class="form-group">
+      <label>Purchase Date</label>
+      <input type="date" id="pfDate" class="form-control" />
+    </div>
+    <div id="pfWarning"></div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="pfCancelBtn">Cancel</button>
+      <button class="btn btn-primary" id="pfConfirmBtn">Add to Portfolio</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="js/api.js"></script>
+<script src="js/components.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/stock-detail.js"></script>
+</body>
+</html>

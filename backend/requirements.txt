@@ -1,0 +1,11 @@
+Flask>=3.0
+Flask-CORS>=4.0
+PyMongo>=4.8
+PyJWT>=2.9
+python-dotenv>=1.0
+Werkzeug>=3.0
+pandas>=2.2
+numpy>=1.26
+scikit-learn>=1.5
+joblib>=1.4
+requests>=2.32

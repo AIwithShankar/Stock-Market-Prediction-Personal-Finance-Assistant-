@@ -1,0 +1,13 @@
+.prediction-result-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+}
+@media (max-width: 576px) { .prediction-result-grid { grid-template-columns: 1fr; } }
+
+.prediction-big-number { font-size: 30px; font-weight: 800; }
+.direction-pill { padding: 4px 12px; border-radius: 999px; font-weight: 700; font-size: 13px; }
+.direction-pill.bullish { background: var(--success-bg); color: var(--success); }
+.direction-pill.bearish { background: var(--danger-bg); color: var(--danger); }
+.direction-pill.neutral { background: var(--background); color: var(--muted); }

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Financial Assistant - StudentBudget Investor</title>
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/responsive.css" />
+<style>
+  .chat-window { height: 55vh; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 10px 4px; }
+  .chat-bubble { max-width: 75%; padding: 10px 14px; border-radius: 14px; font-size: 14px; line-height: 1.5; }
+  .chat-bubble.user { align-self: flex-end; background: var(--primary); color: #fff; border-bottom-right-radius: 4px; }
+  .chat-bubble.bot { align-self: flex-start; background: var(--background); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
+  .chat-input-row { display: flex; gap: 10px; margin-top: 12px; }
+  .suggestion-chip { cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand"><span class="logo-dot"></span> StudentBudget Investor</div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html">📊 Dashboard</a>
+      <a href="budget.html">💰 Budget</a>
+      <a href="income.html">➕ Income</a>
+      <a href="expenses.html">🧾 Expenses</a>
+      <a href="stocks.html">📈 Stocks</a>
+      <a href="predictions.html">🔮 Predictions</a>
+      <a href="portfolio.html">💼 Portfolio</a>
+      <a href="watchlist.html">⭐ Watchlist</a>
+      <a href="assistant.html">💬 Assistant</a>
+      <a href="profile.html">👤 Profile</a>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="btn btn-secondary btn-block" onclick="handleLogout()">Logout</button>
+    </div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="main-area">
+    <header class="topbar">
+      <button class="hamburger" id="hamburgerBtn">☰</button>
+      <div class="topbar-title">Financial Assistant</div>
+      <div class="topbar-user">👋 <span id="topbarUser"></span></div>
+    </header>
+
+    <main class="content">
+      <div class="card">
+        <div class="chip-group" style="margin-bottom:12px;">
+          <span class="chip suggestion-chip" data-q="How much can I afford to invest?">How much can I afford to invest?</span>
+          <span class="chip suggestion-chip" data-q="How am I doing on my budget?">How am I doing on my budget?</span>
+          <span class="chip suggestion-chip" data-q="How much have I saved?">How much have I saved?</span>
+        </div>
+        <div class="chat-window" id="chatWindow"></div>
+        <form class="chat-input-row" id="chatForm">
+          <input type="text" id="chatInput" class="form-control" placeholder="Ask about your budget, savings, or affordability..." required />
+          <button type="submit" class="btn btn-primary">Send</button>
+        </form>
+      </div>
+      <div class="disclaimer-box">
+        This assistant provides educational, rule-based guidance only. It does not provide personalized or
+        guaranteed financial advice.
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/components.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/assistant.js"></script>
+</body>
+</html>

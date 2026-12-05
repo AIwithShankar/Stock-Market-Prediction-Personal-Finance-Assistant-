@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ML Model - StudentBudget Investor Admin</title>
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/admin.css" />
+<link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+<div class="app-shell admin-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">🛡️ Admin Panel</div>
+    <nav class="sidebar-nav">
+      <a href="admin-dashboard.html">📊 Dashboard</a>
+      <a href="admin-users.html">👥 Users</a>
+      <a href="admin-budgets.html">💰 Budgets</a>
+      <a href="admin-expenses.html">🧾 Expenses</a>
+      <a href="admin-stocks.html">📈 Stocks</a>
+      <a href="admin-predictions.html">🔮 Predictions</a>
+      <a href="admin-portfolios.html">💼 Portfolios</a>
+      <a href="admin-watchlists.html">⭐ Watchlists</a>
+      <a href="admin-model.html">🤖 ML Model</a>
+      <a href="admin-risk-settings.html">🛡️ Risk Settings</a>
+      <a href="admin-reports.html">📄 Reports</a>
+      <a href="admin-audit.html">📜 Audit Logs</a>
+      <a href="admin-settings.html">⚙️ System Settings</a>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="btn btn-secondary btn-block" onclick="handleAdminLogout()">Logout</button>
+    </div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="main-area">
+    <header class="topbar">
+      <button class="hamburger" id="hamburgerBtn">☰</button>
+      <div class="topbar-title">ML Model</div>
+      <div class="topbar-user">👋 <span id="topbarUser"></span></div>
+    </header>
+    <main class="content">
+      <div class="page-header">
+        <div class="section-title">Prediction Model</div>
+        <button class="btn btn-primary" id="retrainBtn">Retrain Model</button>
+      </div>
+
+      <div class="card">
+        <div id="modelBody"></div>
+      </div>
+
+      <div class="disclaimer-box">
+        This model predicts a <strong>relative return</strong> over the prediction horizon (not an absolute price).
+        The training data used in this demo environment is synthetic random-walk data, so the metrics
+        (MAE, RMSE, R²) intentionally reflect limited predictive power — this mirrors the inherent
+        unpredictability of real financial markets and should not be interpreted as investment advice.
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/components.js"></script>
+<script src="js/admin-auth.js"></script>
+<script src="js/admin-model.js"></script>
+</body>
+</html>

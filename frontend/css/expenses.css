@@ -1,0 +1,16 @@
+.expense-card-list { display: none; }
+
+@media (max-width: 768px) {
+  .table-wrapper.responsive-cards table { display: none; }
+  .expense-card-list { display: block; }
+  .expense-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    margin-bottom: 10px;
+  }
+  .expense-card-top { display: flex; justify-content: space-between; font-weight: 700; }
+  .expense-card-meta { color: var(--muted); font-size: 12px; margin-top: 4px; }
+  .expense-card-actions { margin-top: 10px; display: flex; gap: 8px; }
+}

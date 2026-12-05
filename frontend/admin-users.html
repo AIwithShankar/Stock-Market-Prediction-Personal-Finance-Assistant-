@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Users - StudentBudget Investor Admin</title>
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/admin.css" />
+<link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+<div class="app-shell admin-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">🛡️ Admin Panel</div>
+    <nav class="sidebar-nav">
+      <a href="admin-dashboard.html">📊 Dashboard</a>
+      <a href="admin-users.html">👥 Users</a>
+      <a href="admin-budgets.html">💰 Budgets</a>
+      <a href="admin-expenses.html">🧾 Expenses</a>
+      <a href="admin-stocks.html">📈 Stocks</a>
+      <a href="admin-predictions.html">🔮 Predictions</a>
+      <a href="admin-portfolios.html">💼 Portfolios</a>
+      <a href="admin-watchlists.html">⭐ Watchlists</a>
+      <a href="admin-model.html">🤖 ML Model</a>
+      <a href="admin-risk-settings.html">🛡️ Risk Settings</a>
+      <a href="admin-reports.html">📄 Reports</a>
+      <a href="admin-audit.html">📜 Audit Logs</a>
+      <a href="admin-settings.html">⚙️ System Settings</a>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="btn btn-secondary btn-block" onclick="handleAdminLogout()">Logout</button>
+    </div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="main-area">
+    <header class="topbar">
+      <button class="hamburger" id="hamburgerBtn">☰</button>
+      <div class="topbar-title">Users</div>
+      <div class="topbar-user">👋 <span id="topbarUser"></span></div>
+    </header>
+    <main class="content">
+      <div class="page-header">
+        <div class="section-title">Manage Users</div>
+      </div>
+
+      <div class="admin-filter-bar">
+        <input type="text" id="searchInput" class="form-control" placeholder="Search by name or email..." />
+        <select id="roleFilter" class="form-control">
+          <option value="">All Roles</option>
+          <option value="student">Student</option>
+          <option value="admin">Admin</option>
+        </select>
+        <select id="statusFilter" class="form-control">
+          <option value="">All Statuses</option>
+          <option value="active">Active</option>
+          <option value="inactive">Inactive</option>
+        </select>
+      </div>
+
+      <div class="card">
+        <div id="resultArea"></div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/components.js"></script>
+<script src="js/admin-auth.js"></script>
+<script src="js/admin-users.js"></script>
+</body>
+</html>

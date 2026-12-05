@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin Login - StudentBudget Investor</title>
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/auth.css" />
+<link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+<div class="auth-page">
+  <div class="auth-card admin-auth-card">
+    <div class="auth-badge">🛡️ Admin Access</div>
+    <div class="auth-brand">🛡️ Admin Panel</div>
+    <div class="auth-subtitle">Sign in with your administrator credentials.</div>
+
+    <div id="formError"></div>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" class="form-control" placeholder="admin@example.com" required />
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" class="form-control" placeholder="Enter your password" required />
+      </div>
+      <button type="submit" id="loginBtn" class="btn btn-primary btn-block">Login to Admin Panel</button>
+    </form>
+
+    <div class="auth-footer">
+      <a href="login.html">Student Login</a>
+    </div>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/components.js"></script>
+<script src="js/admin-auth.js"></script>
+<script>
+  (function () {
+    const token = getToken();
+    const user = getCurrentUser();
+    if (token && user && user.role === "admin") {
+      window.location.href = "admin-dashboard.html";
+      return;
+    }
+
+    const form = document.getElementById("loginForm");
+    const loginBtn = document.getElementById("loginBtn");
+    const formError = document.getElementById("formError");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      formError.innerHTML = "";
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+
+      loginBtn.disabled = true;
+      loginBtn.textContent = "Signing in...";
+
+      try {
+        await handleAdminLogin(email, password);
+        window.location.href = "admin-dashboard.html";
+      } catch (err) {
+        formError.innerHTML = `<div class="alert alert-danger">${err.message}</div>`;
+        loginBtn.disabled = false;
+        loginBtn.textContent = "Login to Admin Panel";
+      }
+    });
+  })();
+</script>
+</body>
+</html>
