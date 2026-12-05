@@ -86,7 +86,7 @@ student-budget-investor/
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/DhruvSolanki07/Ai-Stock-Market-Prediction.git
+git clone https://github.com/AIwithShankar/Stock-Market-Prediction-Personal-Finance-Assistant-.git
 cd Ai-Stock-Market-Prediction
 ```
 
