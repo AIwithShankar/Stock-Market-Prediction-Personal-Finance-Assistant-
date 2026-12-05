@@ -182,13 +182,6 @@ Access the application in your browser:
 - Route guards on sensitive student data and administrator controls.
 - Safe `.gitignore` configuration preventing accidental commits of secrets and environment variables.
 
----
-
-## 👨‍💻 Author
-
-- **Dhruv Solanki** - [@DhruvSolanki07](https://github.com/DhruvSolanki07)
-
----
 
 ## 📄 License
 
